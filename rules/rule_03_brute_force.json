@@ -1,0 +1,43 @@
+{
+  "name": "Brute Force Login Attempt",
+  "notes": "Detects multiple failed login attempts from the same source. Event ID 4625.",
+  "enabled": true,
+  "owner": "admin",
+  "origin": "CUSTOM",
+  "base_host_id": 0,
+  "average_capacity": 0,
+  "capacity_timestamp": 0,
+  "identifier": "CUSTOM_RULE_003",
+  "linked_rule_identifier": null,
+  "creation_date": 1744000000000,
+  "modification_date": 1744000000000,
+  "type": "EVENT",
+  "groups": [],
+  "responses": [
+    {
+      "type": "OFFENSE",
+      "rules": [],
+      "override_default_offense_naming": true,
+      "offense_type": 0,
+      "offense_naming_expression": "Brute Force Detected: Multiple Failed Logins from $SOURCEIP",
+      "status": "ENABLED",
+      "include_attacker": true,
+      "include_target": false
+    }
+  ],
+  "building_blocks": [],
+  "tests": [
+    {
+      "group_id": 0,
+      "uid": 1,
+      "negate": false,
+      "text": "when the event QID is contained in the following list: [4625]"
+    },
+    {
+      "group_id": 0,
+      "uid": 2,
+      "negate": false,
+      "text": "when the event count is greater than 5 in 5 minutes"
+    }
+  ]
+}

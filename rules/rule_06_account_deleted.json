@@ -1,0 +1,37 @@
+{
+  "name": "User Account Deleted",
+  "notes": "Detects when a user account is deleted. Attackers delete accounts to cover their tracks. Event ID 4726.",
+  "enabled": true,
+  "owner": "admin",
+  "origin": "CUSTOM",
+  "base_host_id": 0,
+  "average_capacity": 0,
+  "capacity_timestamp": 0,
+  "identifier": "CUSTOM_RULE_006",
+  "linked_rule_identifier": null,
+  "creation_date": 1744000000000,
+  "modification_date": 1744000000000,
+  "type": "EVENT",
+  "groups": [],
+  "responses": [
+    {
+      "type": "OFFENSE",
+      "rules": [],
+      "override_default_offense_naming": true,
+      "offense_type": 0,
+      "offense_naming_expression": "User Account Deleted: $USERNAME by $SOURCEIP",
+      "status": "ENABLED",
+      "include_attacker": true,
+      "include_target": false
+    }
+  ],
+  "building_blocks": [],
+  "tests": [
+    {
+      "group_id": 0,
+      "uid": 1,
+      "negate": false,
+      "text": "when the event QID is contained in the following list: [4726]"
+    }
+  ]
+}
